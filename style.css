@@ -1,0 +1,162 @@
+ 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: black;
+  color: white;
+  font-family: 'omori_game2-webfont';
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header {
+  position: absolute;
+  text-align: center; 
+  margin: auto; 
+}
+    
+.footer{
+  text-align: center; 
+  margin: auto; 
+  padding-top: 200px; 
+  padding-bottom: 20px; 
+}
+
+
+.landing-container {
+  padding: 2rem;
+}
+
+.split-image-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+}
+
+.quadrant {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background-image: url("window.png");
+  background-size: 300px 300px;
+  transition: transform 0.3s ease;
+}
+
+.quadrant-1 {
+  top: 0;
+  left: 0;
+  background-position: top left;
+}
+
+.quadrant-2 {
+  top: 0;
+  right: 0;
+  background-position: top right;
+}
+
+.quadrant-3 {
+  bottom: 0;
+  left: 0;
+  background-position: bottom left;
+}
+
+.quadrant-4 {
+  bottom: 0;
+  right: 0;
+  background-position: bottom right;
+}
+
+.split-image-container:hover .quadrant-1 {
+  transform: translate(-10px, -10px);
+}
+
+.split-image-container:hover .quadrant-2 {
+  transform: translate(10px, -10px);
+}
+
+.split-image-container:hover .quadrant-3 {
+  transform: translate(-10px, 10px);
+}
+
+.split-image-container:hover .quadrant-4 {
+  transform: translate(10px, 10px);
+}
+
+.landing-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 50%;
+  height: 50%;
+  background: linear-gradient(
+    0deg, 
+    transparent, 
+    transparent 30%, 
+    rgba(0,255,255,0.3)
+  );
+  transform: rotate(-45deg);
+  transition: all 0.5s ease;
+  opacity: 0;
+}
+
+.landing-container:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0,255,255,0.5);
+}
+
+ 
+.voidspace{
+  width: 100%; 
+  position: relative;
+  transform: scale(1.0) translateY(-25%);
+}
+
+.rotate{
+  width: fit-content;
+  height: fit-content;
+  display: inline-block;
+  position: absolute;
+  color: black;
+  background: transparent; 
+  opacity: 0;  
+  
+  
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); } /* Start and end at original position */
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); } /* Move left */
+  20%, 40%, 60%, 80% { transform: translateX(10px); } /* Move right */
+} 
+
+.give-up:hover{
+  animation: shake 0.7s; 
+  animation-iteration-count: 10; 
+}
+
+.rotate:hover{
+  opacity: 1; 
+  animation: shake 0.1s; 
+  /* To make it a single shake on an event trigger, set the count to 1 */
+  animation-iteration-count: 1; 
+  color: white; 
+  text-shadow: 2px 2px black;
+}
+ 
+.rotate img{
+  position: relative; 
+}
+
+.rotate h1{
+  position: absolute;   
+}
+  
+ 

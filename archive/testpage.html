@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing Page</title>
+    <link href="/style.css" rel="stylesheet" type="text/css" media="all">
+
+    <style> 
+      .header-container {
+        display: grid;
+        grid-template-columns: 10% 90%; 
+      }
+      
+      .container1{ 
+        border: 1px solid white;   
+        width: 40%; 
+        height: 140px; 
+        margin: auto; 
+        display: flex; 
+      }
+      
+      .container2{
+        border: 1px solid white; 
+        width: 40%;
+        height: 450px; 
+        margin: auto;
+        display: flex; 
+      }
+      
+      .mini-container1{
+        border: 1px solid white; 
+        width: 40%; 
+        height: 300px; 
+        margin: left;
+        display: grid; 
+        grid-template-columns: 33% 33% 33%;
+        padding-left: 20px; 
+        
+      }
+      
+      .img-container{
+        position: relative; 
+        width: 30%; 
+        padding: 10px; 
+        padding-right: 0px;
+      }
+      
+      .image {
+        display: block;
+        width: 72%;
+        height: auto;
+      }
+      
+      .overlay {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: auto;
+        width: 90%;
+        opacity: 0;
+        transition: .5s ease;
+        padding: 10px; 
+      }
+      
+      .inner-box{
+        border-bottom: 1px solid white; 
+        width: 100%;  
+        height: 150px; 
+        display: flex;  
+        align-items: flex-start; 
+      }
+  
+      .img-container:hover .overlay {
+        opacity: 1;
+      }
+      
+      .intro{
+        text-align: left; 
+      }
+      
+      table, th, td{ margin: auto; }
+    </style> 
+  
+  </head>
+  <body>
+    <div class="header-container">
+      <div>
+        <a href="index.html"> 
+          <img src="neko.jpg" alt="neko" style="width:100px; height:100px; padding-left:25px">
+        </a> 
+      </div>
+  
+    
+      <div>
+        <h1 style="text-align:left; font-family:Times New Roman">the abyss</h1>
+      </div>
+    </div>
+
+    <div class="container1"> 
+      <div class="img-container">
+        <img src="me2.jpg" alt="Avatar" class="image">
+        <div class="overlay">
+            <img src="me.jpg" alt="Avatar" class="image">
+        </div>
+      </div>
+      
+      <div class="intro"> <p> hello :) what are you doing in my test page? 
+        <br> go drink some water and eat a snack 
+        <br> yesterday was my birthday and i bought a lot of food to cheer myself up 
+        <br> today i'll work on my site and make it look better before i do my homework :) </p> </div>   
+    </div> 
+  
+    <div class="container2">  
+      <div class="mini-container1"> 
+        
+        <table> 
+          <tr>
+            <th colspan="3" style="text-align:center; padding: 5px"> music i like </th> 
+          </tr>
+          <tr> 
+            <td> <img src="index/radiohead.jpg" style="width: 60px; height: 60px; padding: 5px" title="radiohead"> </td> 
+            <td> <img src="index/hozier.jpg" style="width: 60px; height: 60px; padding: 5px" title="hozier"> </td> 
+            <td> <img src="index/cojumdip.jpg" style="width: 60px; height: 60px; padding: 5px" title="cojum dip"> </td> 
+          </tr> 
+          
+          <tr>
+            <td> <img src="index/arcadianwild.jpg" style="width: 60px; height: 60px; padding: 5px" title="arcadian wild"> </td> 
+            <td> <img src="index/sleepingatlast.jpg" style="width: 60px; height: 60px; padding: 5px" title="sleeping at last"> </td> 
+            <td> <img src="index/mcr.png" style="width: 60px; height: 60px; padding: 5px" title="my chemical romance"> </td> 
+          </tr> 
+          
+          <tr> 
+            <td> <img src="index/mattmaeson.jpg" style="width: 60px; height: 60px; padding: 5px" title="matt maeson"> </td> 
+            <td> <img src="index/autoheart.jpg" style="width: 60px; height: 60px; padding: 5px" title="autoheart"> </td> 
+            <td> <img src="index/thebrobecks.jpg" style="width: 60px; height: 60px; padding: 5px"> </td> 
+          </tr>
+        </table> 
+      </div> 
+       
+    </div>     
+    
+  </body>
+</html>
