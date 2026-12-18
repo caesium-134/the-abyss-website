@@ -2,10 +2,10 @@
 <html>
 <head>
 	<title> the abyss </title>
-	<link href="cyanobacteria.css" rel="stylesheet" type="text/css" media="all">
+	<link rel="stylesheet" href="https://unpkg.com/98.css">
+	<link href="styles.css" rel="stylesheet" type="text/css" media="all">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta charset="utf-8">
-	
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     
     <script>
@@ -29,81 +29,29 @@
       $("#wip5").on("click", function(){
           alert("This page is a work in progress"); 
         });
+		function tick() {
+			$("#clock").text(new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}));
+		}
+		tick();
+		setInterval(tick, 30000);
     });
     </script>
     
 </head>
 <body>
-
-	<div class="container">
-
-		<header>
-			<span>the abyss</span>
-		</header>
-		
-		<div class="small">
-			<nav>
-				<div>navigation</div>
- 				<a href="blog.html">blog</a>
-				<a href="books.html">books</a>
-				<a id="wip">cs/code</a> 
-				<a href="games.html">games</a> 
-				<a href="manga-manhwa.html">manga & manhwa</a>
-				<a id="wip2">movies & shows</a>
-				<a id="wip3">music</a>
-				<a id="wip4">space exploration</a> 
-				<a id="wip5">writing</a> 
-				<a href="webcomics.html">webcomics</a> 
- 			</nav>
-			<!-- optional spot for styled button outside the navigation box -->
-			<img src="void.gif">
+	
+	<div class="taskbar">
+		<button class="start-button">
+			<img src="windows_button-0.png" alt="">
+			<span>Start</span>
+		</button>
+		<div class="taskbar-tasks">
+			<button class="task-button active">the abyss</button>
 		</div>
-		
-		<section class="half">
-			<h1>welcome to the abyss</h1>
-			<h3>A place for all the things i throw into the endless void. </h3>  
-			<p>Mostly my thoughts on various forms of media like books, shows, 
-			music, anime, manga, and everything else.</p>
-			<br>
-			<p>There can only be so much to explore with so little time. 
-			i am in the constant search for something to hold onto while the 
-			planet orbits around the sun in speeds i can barely comprehend.</p>  
-			<br> 
-			<p>I am a lover of space (welcome home Artemis II!), and everything in it.
-			Well... save for some people.</p> 
-			<br> 
-			<p>I have many more plans for this website, when I have the time to work on it
-			without being buried under mountains of life's mischiefs.</p> 
-			<br> 
-			<h4 style="text-align:center">-- Site template from the great <a href="https://ribo.zone/free/layouts/">ribo.zone</a>! --</h4>			
-		</section>
-				
-		<section class="small">
-			<h2>this website is a <em>work in progress</em></h2>
-      <p>Here's a list of the pages currently being worked on:</p>
-      <ul>
-        <li>books</li>
-        <li>manga & manhwa</li> 
-        <li>webcomics</li> 
-        <li>games</li> 
-        <li>blog</li> 
-      </ul>
-      <p>Here's a list of the pages that will be worked on in the future:</p> 
-      <ul>
-        <li>writing</li> 
-        <li>games</li> 
-        <li>space exploration</li> 
-        <li>music</li> 
-        <li>cs/code</li> 
-      </ul> 
-		</section>
-		
-		<section class="full">
-			<p style="text-align: center"><em>more stuff coming in the future</em></p>
-			  <img src="space-network-1998.gif" style="display: block;margin-left: auto; margin-right: auto;"> 
-		</section> 
-		
-	</div>
 
+		<div class="tray">
+			<span id="clock"></span>
+		</div>
+	</div>
 </body>
 </html>
