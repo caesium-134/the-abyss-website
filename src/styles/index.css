@@ -44,7 +44,7 @@ body {
   position: absolute;
   width: 50%;
   height: 50%;
-  background-image: url("window.png");
+  background-image: url("../assets/window.png");
   background-size: 300px 300px;
   transition: transform 0.3s ease;
 }
