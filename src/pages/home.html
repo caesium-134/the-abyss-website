@@ -6,67 +6,63 @@
 	<link href="../styles/style.css" rel="stylesheet" type="text/css" media="all">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta charset="utf-8">
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    
-    <script>
-    $(document).ready(function(){
-      $("#wip").on("click", function(){
-          alert("This page is a work in progress"); 
-        });
-        
-      $("#wip2").on("click", function(){
-          alert("This page is a work in progress"); 
-        });
-        
-      $("#wip3").on("click", function(){
-          alert("This page is a work in progress"); 
-        });
-        
-      $("#wip4").on("click", function(){
-          alert("This page is a work in progress"); 
-        });
-        
-      $("#wip5").on("click", function(){
-          alert("This page is a work in progress"); 
-        });
-		function tick() {
-			$("#clock").text(new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}));
-		}
-		tick();
-		setInterval(tick, 30000);
-    });
-    </script>
-    
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>   
+	<script>
+		$(document).ready(function(){
+			function tick() {
+				$("#clock").text(new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}));
+			}
+			tick();
+			setInterval(tick, 30000);
+    	});
+	</script>
 </head>
 <body>
-	<div class="icons">
-		<div class="icon1">
-			<a href="not_found.html"><img src="../assets/appwiz_1503.png" alt=""></a>
-			<p>Trash</p>
+	<div class="screen">
+		<div class="icons">
+			<div class="icon1">
+				<a href="index.html"><img src="../assets/computer_explorer_cool-0.png" alt=""></a>
+				<p>Home</p>
+			</div>
+			<div class="icon2">
+				<img src="../assets/help_book_big-0.png" alt="" id="openBtn">
+				<p>Info</p>
+			</div>
+			<div class="icon3">
+				<img src="../assets/address_book_pad.png" alt="">
+				<p>Notepad</p>
+			</div>
+			<div class="icon3">
+				<img src="../assets/wmsui32_1001-0.png" alt="">
+				<p>Journal</p>
+			</div>
+			<div class="icon4">
+				<img src="../assets/calculator-0.png" alt="">
+				<p>Calculator</p>
+			</div>
+			<div class="icon5">
+				<img src="../assets/paint_old-0.png" alt="">
+				<p>Paint</p>
+			</div>
+			<div class="icon6">
+				<img src="../assets/game_mine_1-0.png" alt="">
+				<p>Minesweeper</p>
+			</div>
 		</div>
-		<div class="icon2">
-			<a href="not_found.html"><img src="../assets/help_book_big-0.png" alt=""></a>
-			<p>Help</p>
+		<div class="window-overlay" id="windowOverlay">
+			<div class="window" style="width: 300px; height: 150px;">
+			<div class="title-bar">
+				<div class="title-bar-text">Music Player</div>
+				<div class="title-bar-controls">
+				<button aria-label="Minimize"></button>
+				<button aria-label="Maximize"></button>
+				<button id="closeBtn" aria-label="Close"></button>
+				</div>
+			</div>
+			<div class="window-body">
+				<p>This is a test.</p>	 
+			</div>
 		</div>
-		<div class="icon3">
-			<a href="not_found.html"><img src="../assets/address_book_pad.png" alt=""></a>
-			<p>Notepad</p>
-		</div>
-		<div class="icon3">
-			<a href="not_found.html"><img src="../assets/wmsui32_1001-0.png" alt=""></a>
-			<p>Journal</p>
-		</div>
-		<div class="icon4">
-			<a href="not_found.html"><img src="../assets/calculator-0.png" alt=""></a>
-			<p>Calculator</p>
-		</div>
-		<div class="icon5">
-			<a href="not_found.html"><img src="../assets/paint_old-0.png" alt=""></a>
-			<p>Paint</p>
-		</div>
-		<div class="icon6">
-			<a href="not_found.html"><img src="../assets/game_mine_1-0.png" alt=""></a>
-			<p>Minesweeper</p>
 		</div>
 	</div>
 	<div class="taskbar">
@@ -82,4 +78,34 @@
 		</div>
 	</div>
 </body>
+<script>
+const modal = document.getElementById("windowOverlay");
+const openBtn = document.getElementById("openBtn");
+const closeBtn = document.getElementById("closeBtn");
+
+function openModal() {
+  modal.classList.add("show");
+}
+
+function closeModal() {
+  modal.classList.remove("show");
+}
+
+openBtn.addEventListener("click", openModal);
+closeBtn.addEventListener("click", closeModal);
+
+/* Close when clicking outside the modal box */
+modal.addEventListener("click", function (event) {
+  if (event.target === modal) {
+    closeModal();
+  }
+});
+
+/* Close when pressing Escape */
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    closeModal();
+  }
+});
+</script>
 </html>
