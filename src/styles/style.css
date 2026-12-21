@@ -7,15 +7,19 @@ body {
 	font-family: 'MS PGothic', sans-serif;
 	color: var(--text);
 	background-color: black;
- 
-	/*Starry pattern*/
-	background-image:
-	radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 10px),
-	radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 15px),
-	radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 12px),
-	radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 2px, transparent 3px);
-	background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px; 
-	background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+}
+.star {
+	position: fixed;
+	z-index: -1;
+	width: 30px;
+	height: 30px;
+	pointer-events: none;
+	animation: blink_smooth ease-in-out infinite;
+}
+@keyframes blink_smooth {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
 }
 html, body {
 	width: 100%;
@@ -114,3 +118,6 @@ html, body {
 	display: block; 
 }
  
+.music{
+	transform: translate(1100px, 40px);
+}
