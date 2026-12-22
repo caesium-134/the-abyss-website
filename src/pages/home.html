@@ -2,12 +2,13 @@
 <html>
 <head>
 	<title> the abyss </title>
-	<link href="../styles/98.css" rel="stylesheet" type="text/css" media="all">
+	<link rel="stylesheet" href="https://unpkg.com/98.css">
 	<link href="../styles/style.css" rel="stylesheet" type="text/css" media="all">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta charset="utf-8">
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>   
 	<script>
+		// Taskbar clock 
 		$(document).ready(function(){
 			function tick() {
 				$("#clock").text(new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}));
@@ -15,47 +16,70 @@
 			tick();
 			setInterval(tick, 30000);
     	});
+
+ 
 	</script>
 </head>
-<body>
+<body> 
 	<div class="star"></div>
 	<div class="screen">	
 		<div class="icons">
 			<div class="icon1">
-				<a href="index.html"><img src="../assets/windows/computer_explorer_cool-0.png" alt=""></a>
+				<a href="../../index.html"><img src="../assets/windows/computer_explorer_cool-0.png" alt=""></a>
 				<p>Home</p>
 			</div>
 			<div class="icon2">
-				<img src="../assets/windows/help_book_big-0.png" alt="" id="openBtn">
+				<img src="../assets/windows/help_book_big-0.png" alt="Info" data-modal="infoModal">
 				<p>Info</p>
 			</div>
 			<div class="icon3">
-				<img src="../assets/windows/address_book_pad.png" alt="">
-				<p>Notepad</p>
+				<img src="../assets/windows/cd_audio_cd-0.png" alt="Music" data-modal="musicModal">
+				<p>Song of the Month</p>
 			</div>
 			<div class="icon3">
-				<img src="../assets/windows/wmsui32_1001-0.png" alt="">
+				<img src="../assets/windows/wmsui32_1001-0.png" alt="Journal" data-modal="journalModal">
 				<p>Journal</p>
 			</div>
 			<div class="icon4">
-				<img src="../assets/windows/calculator-0.png" alt="">
+				<img src="../assets/windows/calculator-0.png" alt="Calculator" data-modal="wipModal" class="sfx">
 				<p>Calculator</p>
 			</div>
 			<div class="icon5">
-				<img src="../assets/windows/paint_old-0.png" alt="">
+				<img src="../assets/windows/paint_old-0.png" alt="Paint" data-modal="wipModal" class="sfx">
 				<p>Paint</p>
 			</div>
 			<div class="icon6">
-				<img src="../assets/windows/game_mine_1-0.png" alt="">
+				<img src="../assets/windows/game_mine_1-0.png" alt="Minesweeper" data-modal="wipModal" class="sfx">
 				<p>Minesweeper</p>
 			</div>
 		</div>
-		<div class="window-overlay" id="windowOverlay">
+
+		<!-- Info Window -->
+		<div class="window-overlay" id="infoModal">
+			<div class="window info" style="width: 300px; height: 130px;">
+				<div class="title-bar" id="infoModalHeader">
+					<div class="title-bar-text">Information</div>
+					<div class="title-bar-controls">
+						<button class="close-btn" id="closeBtn" aria-label="Close"></button>
+					</div>
+				</div>
+				<div class="window-body">
+					<h1>The Abyss OS</h1>
+					<p>Hosted on <strong><a href="https://valos.neocities.org/"  target="_blank" rel="noopener noreferrer">valos.neocities.org</a></strong><br>
+						Style from <strong><a href="https://jdan.github.io/98.css/"  target="_blank" rel="noopener noreferrer">98.css</a></strong><br>
+						Icons from <strong><a href="https://windowsicons.alexmeub.com/#95"  target="_blank" rel="noopener noreferrer">windowsicons.alexmeub.com</a></strong><br>
+					</p>
+				</div>
+			</div>
+		</div> 
+
+		<!-- Song of the Month Window -->
+		<div class="window-overlay" id="musicModal">
 			<div class="window music" style="width: 400px; height: 200px;">
 				<div class="title-bar">
 					<div class="title-bar-text">Song of the Month</div>
 					<div class="title-bar-controls">
-					<button id="closeBtn" aria-label="Close"></button>
+						<button class="close-btn" id="closeBtn" aria-label="Close"></button>
 					</div>
 				</div>
 				<div class="window-body">
@@ -63,11 +87,43 @@
 				</div>
 			</div>
 		</div>
-		
+
+		<!-- Journal Window-->
+		<div class="window-overlay" id="journalModal">
+			<div class="window journal" style="width: 300px; height: 200px;">
+				<div class="title-bar">
+					<div class="title-bar-text">valos' Journal</div>
+					<div class="title-bar-controls">
+						<button class="close-btn" id="closeBtn" aria-label="Close"></button>
+					</div>
+				</div>
+				<div class="window-body journal-body">
+					<p>12/22/26 <br> The website is coming along babyyyy. Want to finish it before Christmas so I can work on other projects. <br>
+					Huss Huss Huss
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- WIP Window -->
+		<div class="window-overlay" id="wipModal">
+			<div class="window wip" style="width: 200px; height: 70px;">
+				<div class="title-bar">
+					<div class="title-bar-text">Work In Progress</div>
+					<div class="title-bar-controls">
+						<button class="close-btn" id="closeBtn" aria-label="Close"></button>
+					</div>
+				</div>
+				<div class="window-body wip-body">
+					<p>This application is a work in progress!</p>
+				</div>
+			</div>
+		</div>
 	</div>
+	<!-- Taskbar -->
 	<div class="taskbar">
 		<button class="start-button">
-			<img src="../assets/windows_button-0.png" alt=""> 
+			<img src="../assets/windows/windows_button-0.png" alt=""> 
 			<span>Start</span>
 		</button>
 		<div class="taskbar-tasks">
@@ -79,22 +135,34 @@
 	</div>
 </body>
 <script>
-	const modal = document.getElementById("windowOverlay");
-	const openBtn = document.getElementById("openBtn");
-	const closeBtn = document.getElementById("closeBtn");
+	let topZ = 10;
 
-	function openModal() { modal.classList.add("show");}
-	function closeModal() { modal.classList.remove("show");}
+	function bringToFront(modal) { modal.style.zIndex = ++topZ; }
+	function closeModal(modal) { modal.classList.remove("show"); }
 
-	openBtn.addEventListener("click", openModal);
-	closeBtn.addEventListener("click", closeModal);
-
-	modal.addEventListener("click", function (event) {
-		if (event.target === modal) { closeModal(); }
+	document.querySelectorAll("[data-modal]").forEach(function (icon) {
+		icon.addEventListener("click", function () {
+			const modal = document.getElementById(icon.dataset.modal);
+			modal.classList.add("show");
+			bringToFront(modal);
+		});
 	});
 
+	document.querySelectorAll(".window-overlay").forEach(function (modal) {
+		modal.addEventListener("pointerdown", function () {
+			bringToFront(modal);
+		});
+		modal.querySelector(".close-btn").addEventListener("click", function () {
+			closeModal(modal);
+		});
+	});
+
+	// Escape closes only the front window
 	document.addEventListener("keydown", function (event) {
-		if (event.key === "Escape") { closeModal(); }
+		if (event.key !== "Escape") return;
+		const open = [...document.querySelectorAll(".window-overlay.show")];
+		open.sort((a, b) => b.style.zIndex - a.style.zIndex);
+		if (open[0]) closeModal(open[0]);
 	});
 
 	const starStyles = [
@@ -116,6 +184,39 @@
 		star.style.animationDelay = -Math.random() * duration + "s";
 
 		document.body.appendChild(star);
+	}
+
+	const sfx = new Audio('../assets/audio/Windows-98-beep.wav');
+	document.querySelectorAll('.sfx').forEach(img => {
+		img.addEventListener('click', () => {
+			sfx.currentTime = 0;
+			sfx.play().catch(err => console.error(err));
+		});
+	});
+
+		document.querySelectorAll(".window-overlay .window").forEach(dragElement);
+
+	function dragElement(win) {
+		const header = win.querySelector(".title-bar");
+		let lastX, lastY;
+
+		win.style.position = "relative";
+
+		header.addEventListener("pointerdown", e => {
+			if (e.target.closest("button")) return;
+			e.preventDefault();
+			lastX = e.clientX;
+			lastY = e.clientY;
+			header.setPointerCapture(e.pointerId);
+		});
+
+		header.addEventListener("pointermove", e => {
+			if (!header.hasPointerCapture(e.pointerId)) return;
+			win.style.left = (parseFloat(win.style.left) || 0) + e.clientX - lastX + "px";
+			win.style.top = (parseFloat(win.style.top) || 0) + e.clientY - lastY + "px";
+			lastX = e.clientX;
+			lastY = e.clientY;
+		});
 	}
 </script>
 </html>

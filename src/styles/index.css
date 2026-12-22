@@ -11,6 +11,7 @@ body {
   font-family: 'omori_game2-webfont';
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
 }
@@ -158,5 +159,16 @@ body {
 .rotate h1{
   position: absolute;   
 }
-  
- 
+.title{
+  font-size: 30px;
+  font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+	-webkit-font-smoothing: none;
+	letter-spacing: 0.2em;
+  padding-top: 35px;  
+  color: gray;   
+  font-weight: bold; 
+}
+.title:hover{
+  color: white; 
+  cursor: pointer; 
+}

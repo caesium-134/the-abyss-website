@@ -4,6 +4,8 @@
     <title>the abyss</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/98.css">
+	  <link href="../styles/style.css" rel="stylesheet" type="text/css" media="all">
     <link rel="stylesheet" href="./src/styles/index.css"> 
     <link rel="icon" type="image/x-icon" href="eye.jpg">
 </head>
@@ -16,10 +18,17 @@
     <div class="quadrant quadrant-3"></div>
     <div class="quadrant quadrant-4"></div>
     </div>
+    
   </div> 
-  
+  <div class="title">
+    The Abyss OS
+  </div>
   <script>
     document.querySelector(".split-image-container")
+      .addEventListener("click", () => {
+        window.location.href = "./src/pages/home.html";
+      });
+    document.querySelector(".title")
       .addEventListener("click", () => {
         window.location.href = "./src/pages/home.html";
       });

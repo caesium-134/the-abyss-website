@@ -1,6 +1,8 @@
-# The Abyss Website
+# The Abyss OS
 
-Website hosted on [Neocities](https://neocities.org/)
+### Personal Website 
+
+Hosted on [Neocities](https://neocities.org/)
 
 Link to website:
 [The Abyss](https://valos.neocities.org/)
