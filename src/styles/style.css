@@ -118,19 +118,41 @@ html, body {
 .music{
 	transform: translate(1100px, 30px);
 }
+#musicModal .window{
+	resize: none; 
+	
+}
+#musicModal .window-body{
+	overflow: hidden;
+}
 .info{
-	transform: translate(250px, 400px);
+	transform: translate(250px, 350px);
 }
 .info h1{
 	font-size: 16px;
-	padding-bottom: 10px; 
+	padding-bottom: 10px; 	
 }
 .window-overlay {
 	background: transparent;
 	pointer-events: none;   
 }
 .window-overlay .window {
-	pointer-events: auto;    
+	pointer-events: auto; 
+	position: absolute;    
+	translate: none;
+	resize: both;
+	overflow: hidden;      
+	display: flex;
+	flex-direction: column;
+	max-width: 90vw;
+	max-height: 80vh;
+}
+.window .window-body {
+	flex: 1;              
+	min-height: 0;
+	overflow: auto;
+	align-self: stretch;
+	width: auto;
 }
 body, button, input, textarea, select, .icons p, #clock {
 	font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
@@ -151,11 +173,44 @@ body, button, input, textarea, select, .icons p, #clock {
 	border-top: 1px solid black;
 	border-left: 1px solid black;
 	padding-left: 5px; 
-	padding-top: 5px; 
+	padding-top: 5px;
+	padding-right: 5px; 
+	overflow-y: auto;
+}
+
+.info-body{
+	background-color: white;
+	width: 275px; 
+	height: 130px; 
+	border-top: 1px solid black;
+	border-left: 1px solid black;
+	padding-left: 5px; 
+	padding-top: 10px;
+	padding-right: 5px;
+	overflow-y: auto;
 }
 .wip{
 	transform: translate(750px, 350px);
 }
+#wipModal .window{
+	resize: none; 
+	
+}
+#wipModal .window-body{
+	overflow: hidden;
+}
 #title-bar{
 	position: absolute; 
 }
+.title-bar:hover{ cursor: grab; }
+.title-bar:active{ cursor: grabbing; }
+.void{
+	transform: translate(900px, 300px); 
+}
+#voidModal .window{
+	resize: none; 
+}
+#voidModal .window-body{
+	overflow: hidden; 
+}
+ 

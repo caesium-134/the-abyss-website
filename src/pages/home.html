@@ -55,27 +55,29 @@
 		</div>
 
 		<!-- Info Window -->
-		<div class="window-overlay" id="infoModal">
-			<div class="window info" style="width: 300px; height: 130px;">
+		<div class="window-overlay show" id="infoModal">
+			<div class="window info" style="width: 300px; height: 215px;">
 				<div class="title-bar" id="infoModalHeader">
 					<div class="title-bar-text">Information</div>
 					<div class="title-bar-controls">
 						<button class="close-btn" id="closeBtn" aria-label="Close"></button>
 					</div>
 				</div>
-				<div class="window-body">
+				<div class="window-body info-body">
 					<h1>The Abyss OS</h1>
 					<p>Hosted on <strong><a href="https://valos.neocities.org/"  target="_blank" rel="noopener noreferrer">valos.neocities.org</a></strong><br>
 						Style from <strong><a href="https://jdan.github.io/98.css/"  target="_blank" rel="noopener noreferrer">98.css</a></strong><br>
-						Icons from <strong><a href="https://windowsicons.alexmeub.com/#95"  target="_blank" rel="noopener noreferrer">windowsicons.alexmeub.com</a></strong><br>
+						Icons from <strong><a href="https://windowsicons.alexmeub.com/#95"  target="_blank" rel="noopener noreferrer">windowsicons.alexmeub.com</a></strong><br> 
 					</p>
+					<br> 
+					<p style="padding-bottom: 20px;">This website is a personal side-project I'm doing alongside my studies as a 3rd Year Computer Science major. I take a lot of inspiration from other sites, tutorials (w3schools.com, my savior since 1st Year), and things I like.</p>
 				</div>
 			</div>
 		</div> 
 
 		<!-- Song of the Month Window -->
-		<div class="window-overlay" id="musicModal">
-			<div class="window music" style="width: 400px; height: 200px;">
+		<div class="window-overlay show" id="musicModal">
+			<div class="window music" style="width: 400px; height: 180px;">
 				<div class="title-bar">
 					<div class="title-bar-text">Song of the Month</div>
 					<div class="title-bar-controls">
@@ -89,7 +91,7 @@
 		</div>
 
 		<!-- Journal Window-->
-		<div class="window-overlay" id="journalModal">
+		<div class="window-overlay show" id="journalModal">
 			<div class="window journal" style="width: 300px; height: 200px;">
 				<div class="title-bar">
 					<div class="title-bar-text">valos' Journal</div>
@@ -116,6 +118,20 @@
 				</div>
 				<div class="window-body wip-body">
 					<p>This application is a work in progress!</p>
+				</div>
+			</div>
+		</div>
+		<!-- Void Window -->
+		<div class="window-overlay show" style="display: block" id="voidModal">
+			<div class="window void" style="width: 300px; height: 250px;">
+				<div class="title-bar">
+					<div class="title-bar-text">the void</div>
+					<div class="title-bar-controls">
+						<button class="close-btn" id="closeBtn" aria-label="Close" style="display:none;"></button>
+					</div>
+				</div>
+				<div class="window-body void-body">
+					<img src="../assets/static-dark.gif">
 				</div>
 			</div>
 		</div>
