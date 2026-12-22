@@ -126,7 +126,8 @@ html, body {
 	overflow: hidden;
 }
 .info{
-	transform: translate(250px, 350px);
+	transform: translate(300px, 70px);
+	
 }
 .info h1{
 	font-size: 16px;
@@ -164,7 +165,7 @@ body, button, input, textarea, select, .icons p, #clock {
 	color: black; 
 }
 .journal{
-	transform: translate(350px, 100px);
+	transform: translate(250px, 350px);
 }
 .journal-body{
 	background-color: white;
@@ -205,7 +206,7 @@ body, button, input, textarea, select, .icons p, #clock {
 .title-bar:hover{ cursor: grab; }
 .title-bar:active{ cursor: grabbing; }
 .void{
-	transform: translate(900px, 300px); 
+	transform: translate(1150px, 300px); 
 }
 #voidModal .window{
 	resize: none; 
@@ -213,4 +214,52 @@ body, button, input, textarea, select, .icons p, #clock {
 #voidModal .window-body{
 	overflow: hidden; 
 }
- 
+.calculator {
+	width: 205px;
+	transform: translate(750px, 60px);
+}
+#calculatorModal .window {
+	resize: none;
+	outline: none;
+}
+#calculatorModal .calculator-body {
+	margin: 10px 11px 8px;
+	overflow: hidden;
+	background-color: #008080;
+	border: 5px solid;
+	border-color: #00FFFF #000080 #000080 #00FFFF;
+}
+.keys {
+	display: grid;
+	grid-template-columns: repeat(4, 25px);
+	grid-auto-rows: 17px;
+	gap: 14px;
+	justify-content: center;
+	padding: 13px 0;
+}
+#calculatorModal .keys button,
+#calculatorModal #result {
+	min-width: 0;
+	min-height: 0;
+	width: 100%;
+	height: 100%;
+	border: 1px solid black;
+	border-radius: 0;
+	box-shadow: none;
+	background: white;
+	color: black;
+	font-weight: bold;
+	text-shadow: none;
+}
+#calculatorModal .keys button {
+	padding: 0;
+	cursor: pointer;
+}
+#calculatorModal .keys button:hover {
+	background: gray;
+	color: white;
+}
+#calculatorModal #result {
+	grid-column: span 3;
+	padding: 0 6px;
+}

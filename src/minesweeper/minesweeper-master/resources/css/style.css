@@ -1,0 +1,239 @@
+/* **** WINDOW **** (scoped to #wipModal so nothing leaks into the desktop) */
+
+#wipModal .window.wip {
+    width: max-content;          /* only as wide as the game */
+    transform: translate(350px, 20px);
+    max-height: calc(100vh - 60px);
+}
+
+#wipModal .window-body {
+    overflow: auto;
+}
+
+#wipModal .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px;
+}
+
+/* raised gray panel around the board */
+#wipModal .minesweeper {
+    zoom: 0.75;                  /* board size: lower is smaller */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px;
+    background: #c0c0c0;
+    border: 3px solid;
+    border-color: #fff #808080 #808080 #fff;
+}
+
+/* sunken bar holding the counters and face */
+#wipModal header {
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border: 2px solid;
+    border-color: #808080 #fff #fff #808080;
+}
+
+#wipModal .digital {
+    display: flex;
+}
+
+#wipModal .game_button {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+#wipModal #grid {
+    align-self: center;
+}
+
+/* the board that minefield.js creates inside #grid */
+#wipModal .grid {
+    display: grid;
+    box-sizing: content-box;  /* keeps the border from squashing the tiles */
+    border: 3px solid;
+    border-color: #808080 #fff #fff #808080;
+}
+
+#wipModal .options {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+#wipModal .options label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#wipModal .options input {
+    width: 48px;
+}
+
+/* **** SPRITES **** */
+
+.tile {
+    width: 100%;
+    height: 100%;
+    background-image: url("../images/tiles.png");
+    background-size: 334px 164px;
+}
+
+/* **** FACE **** */
+
+.face {    
+    width: 48px;
+    height: 48px;
+}
+
+.smile {
+    background-position: 0px -48px;
+}
+
+.smile-pressed {
+    background-position: -50px -48px;
+}
+
+.scared {
+    background-position: -100px -48px;
+}
+
+.thug-life {
+    background-position: -150px -48px;
+}
+
+.dead {
+    background-position: -200px -48px;
+}
+
+/* **** GRID ELEMENTS **** */
+
+.cover {
+    background-position: 0px -98px;
+}
+
+.flag {
+    background-position: -68px -98px;
+}
+
+.question {
+    background-position: -102px -98px;
+}
+
+.question-pressed {
+    background-position: -136px -98px;
+}
+
+.mine {
+    background-position: -170px -98px;
+}
+
+.mine-red {
+    background-position: -204px -98px;
+}
+
+.mine-not {
+    background-position: -238px -98px;
+}
+
+.m-0 {
+    background-position: -34px -98px;
+}
+
+.m-1 {
+    background-position: 0px -132px;
+}
+
+.m-2 {
+    background-position: -34px -132px;
+}
+
+.m-3 {
+    background-position: -68px -132px;
+}
+
+.m-4 {
+    background-position: -102px -132px;
+}
+
+.m-5 {
+    background-position: -136px -132px;
+}
+
+.m-6 {
+    background-position: -170px -132px;
+}
+
+.m-7 {
+    background-position: -204px -132px;
+}
+
+.m-8 {
+    background-position: -238px -132px;
+}
+
+/* **** NUMBERS **** */
+
+.number {
+    width: 26px;
+    height: 46px;
+}
+
+.n-1 {
+    background-position: 0px 0px;
+}
+
+.n-2 {
+    background-position: -28px 0px;
+}
+
+.n-3 {
+    background-position: -56px 0px;
+}
+
+.n-4 {
+    background-position: -84px 0px;
+}
+
+.n-5 {
+    background-position: -112px 0px;
+}
+
+.n-6 {
+    background-position: -140px 0px;
+}
+
+.n-7 {
+    background-position: -168px 0px;
+}
+
+.n-8 {
+    background-position: -196px 0px;
+}
+
+.n-9 {
+    background-position: -224px 0px;
+}
+
+.n-0 {
+    background-position: -252px 0px;
+}
+
+.minus {
+    background-position: -280px 0px;
+}
+
+.empty {
+    background-position: -308px 0px;
+}
+
+#wipModal .container a {
+    margin-top: 8px;
+}

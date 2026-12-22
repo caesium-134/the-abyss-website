@@ -4,8 +4,12 @@
 	<title> the abyss </title>
 	<link rel="stylesheet" href="https://unpkg.com/98.css">
 	<link href="../styles/style.css" rel="stylesheet" type="text/css" media="all">
+	<link rel="stylesheet" href="../minesweeper/minesweeper-master/resources/css/style.css" />
+    
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta charset="utf-8">
+
+	<!-- Scripts -->
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>   
 	<script>
 		// Taskbar clock 
@@ -16,9 +20,10 @@
 			tick();
 			setInterval(tick, 30000);
     	});
-
- 
 	</script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/10.6.4/math.min.js"
+		integrity="sha512-iphNRh6dPbeuPGIrQbCdbBF/qcqadKWLa35YPVfMZMHBSI6PLJh1om2xCTWhpVpmUyb4IvVS9iYnnYMkleVXLA=="
+		crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body> 
 	<div class="star"></div>
@@ -41,11 +46,11 @@
 				<p>Journal</p>
 			</div>
 			<div class="icon4">
-				<img src="../assets/windows/calculator-0.png" alt="Calculator" data-modal="wipModal" class="sfx">
+				<img src="../assets/windows/calculator-0.png" alt="Calculator" data-modal="calculatorModal">
 				<p>Calculator</p>
 			</div>
 			<div class="icon5">
-				<img src="../assets/windows/paint_old-0.png" alt="Paint" data-modal="wipModal" class="sfx">
+				<img src="../assets/windows/paint_old-0.png" alt="Paint" data-modal="paintModal">
 				<p>Paint</p>
 			</div>
 			<div class="icon6">
@@ -56,7 +61,7 @@
 
 		<!-- Info Window -->
 		<div class="window-overlay show" id="infoModal">
-			<div class="window info" style="width: 300px; height: 215px;">
+			<div class="window info" style="width: 300px; height: 240px;">
 				<div class="title-bar" id="infoModalHeader">
 					<div class="title-bar-text">Information</div>
 					<div class="title-bar-controls">
@@ -67,7 +72,9 @@
 					<h1>The Abyss OS</h1>
 					<p>Hosted on <strong><a href="https://valos.neocities.org/"  target="_blank" rel="noopener noreferrer">valos.neocities.org</a></strong><br>
 						Style from <strong><a href="https://jdan.github.io/98.css/"  target="_blank" rel="noopener noreferrer">98.css</a></strong><br>
-						Icons from <strong><a href="https://windowsicons.alexmeub.com/#95"  target="_blank" rel="noopener noreferrer">windowsicons.alexmeub.com</a></strong><br> 
+						Icons from <strong><a href="https://windowsicons.alexmeub.com/#95" target="_blank" rel="noopener noreferrer">windowsicons.alexmeub.com</a></strong><br> 
+						MS Paint clone from <strong><a href="https://github.com/1j01/jspaint" target="_blank" rel="noopener noreferrer">jspaint</a></strong><br>
+						Minesweeper clone from <strong><a href="https://github.com/sergiss/minesweeper?tab=MIT-1-ov-file" target="_blank" rel="noopener noreferrer">sergiss/minesweeper</a></strong>
 					</p>
 					<br> 
 					<p style="padding-bottom: 20px;">This website is a personal side-project I'm doing alongside my studies as a 3rd Year Computer Science major. I take a lot of inspiration from other sites, tutorials (w3schools.com, my savior since 1st Year), and things I like.</p>
@@ -77,9 +84,9 @@
 
 		<!-- Song of the Month Window -->
 		<div class="window-overlay show" id="musicModal">
-			<div class="window music" style="width: 400px; height: 180px;">
+			<div class="window music" style="width: 400px; height: 195px;">
 				<div class="title-bar">
-					<div class="title-bar-text">Song of the Month</div>
+					<div class="title-bar-text">Song of the Month - December 2026</div>
 					<div class="title-bar-controls">
 						<button class="close-btn" id="closeBtn" aria-label="Close"></button>
 					</div>
@@ -100,27 +107,106 @@
 					</div>
 				</div>
 				<div class="window-body journal-body">
-					<p>12/22/26 <br> The website is coming along babyyyy. Want to finish it before Christmas so I can work on other projects. <br>
+					<p>12/22/26 <br> Finished the main body of the website. Will add the more fun stuff later on.<br>
 					Huss Huss Huss
 					</p>
 				</div>
 			</div>
 		</div>
 
-		<!-- WIP Window -->
-		<div class="window-overlay" id="wipModal">
-			<div class="window wip" style="width: 200px; height: 70px;">
+		<!-- Calculator Window -->
+		<div class="window-overlay show" id="calculatorModal">
+			<div class="window calculator" tabindex="-1">
 				<div class="title-bar">
-					<div class="title-bar-text">Work In Progress</div>
+					<div class="title-bar-text">Calculator</div>
+					<div class="title-bar-controls">
+						<button class="close-btn" aria-label="Close"></button>
+					</div>
+				</div>
+				<div class="window-body calculator-body">
+					<div class="keys">
+						<input type="text" id="result" value="0" readonly aria-label="Result">
+						<button type="button" data-key="C">C</button>
+						<button type="button" data-key="1">1</button>
+						<button type="button" data-key="2">2</button>
+						<button type="button" data-key="3">3</button>
+						<button type="button" data-key="/">/</button>
+						<button type="button" data-key="4">4</button>
+						<button type="button" data-key="5">5</button>
+						<button type="button" data-key="6">6</button>
+						<button type="button" data-key="*">*</button>
+						<button type="button" data-key="7">7</button>
+						<button type="button" data-key="8">8</button>
+						<button type="button" data-key="9">9</button>
+						<button type="button" data-key="-">-</button>
+						<button type="button" data-key="0">0</button>
+						<button type="button" data-key=".">.</button>
+						<button type="button" data-key="=">=</button>
+						<button type="button" data-key="+">+</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Paint Window -->
+		<div class="window-overlay" id="paintModal">
+			<div class="window paint" style="width: 51%; height: 100%;">
+				<div class="title-bar">
+					<div class="title-bar-text">untitled - Paint</div>
 					<div class="title-bar-controls">
 						<button class="close-btn" id="closeBtn" aria-label="Close"></button>
 					</div>
 				</div>
-				<div class="window-body wip-body">
-					<p>This application is a work in progress!</p>
+				<div class="window-body">
+					<iframe src="https://jspaint.app" style="width: 100%; height: 100%;"></iframe>
 				</div>
 			</div>
 		</div>
+
+		<!-- Minesweeper Window -->
+		<div class="window-overlay" id="wipModal">
+			<div class="window wip">
+				<div class="title-bar">
+					<div class="title-bar-text">Minesweeper</div>
+					<div class="title-bar-controls">
+						<button class="close-btn" aria-label="Close"></button>
+					</div>
+				</div>
+				<div class="options">
+						<label>Columns<input type="number" id="cols" value=11></label>
+						<label>Rows<input type="number" id="rows" value=11></label>
+						<label>Mines<input type="number" id="mines" value=15></label>
+				</div>
+				<div class="window-body minesweeper-body">
+					<div class="container">
+						<div class="minesweeper">
+						<header>
+						<div class="digital">
+							<img id="mines_a" />
+							<img id="mines_b" />
+							<img id="mines_c" />
+						</div>
+
+						<div class="game_button">
+							<img class="tile face smile" id="game_button" />
+						</div>
+
+						<div class="digital">
+							<img id="timer_a" />
+							<img id="timer_b" />
+							<img id="timer_c" />
+						</div>
+						</header>
+
+						<div id="grid"></div>
+					</div>
+					
+					<a href="http://sergiosoriano.com" target="_blank"><script>document.write(new Date().getFullYear())</script> Sergio Soriano</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
 		<!-- Void Window -->
 		<div class="window-overlay show" style="display: block" id="voidModal">
 			<div class="window void" style="width: 300px; height: 250px;">
@@ -150,6 +236,9 @@
 		</div>
 	</div>
 </body>
+<!-- loaded after the page so the game can find #grid -->
+<script src="../minesweeper/minesweeper-master/resources/js/minefield.js"></script>
+<script src="../minesweeper/minesweeper-master/resources/js/script.js"></script>
 <script>
 	let topZ = 10;
 
@@ -173,7 +262,6 @@
 		});
 	});
 
-	// Escape closes only the front window
 	document.addEventListener("keydown", function (event) {
 		if (event.key !== "Escape") return;
 		const open = [...document.querySelectorAll(".window-overlay.show")];
@@ -202,15 +290,7 @@
 		document.body.appendChild(star);
 	}
 
-	const sfx = new Audio('../assets/audio/Windows-98-beep.wav');
-	document.querySelectorAll('.sfx').forEach(img => {
-		img.addEventListener('click', () => {
-			sfx.currentTime = 0;
-			sfx.play().catch(err => console.error(err));
-		});
-	});
-
-		document.querySelectorAll(".window-overlay .window").forEach(dragElement);
+	document.querySelectorAll(".window-overlay .window").forEach(dragElement);
 
 	function dragElement(win) {
 		const header = win.querySelector(".title-bar");
@@ -234,5 +314,56 @@
 			lastY = e.clientY;
 		});
 	}
+
+	// Calculator
+	const calculator = document.getElementById("calculatorModal");
+	const result = document.getElementById("result");
+	let justSolved = false;
+
+	function press(key) {
+		if (key === "C") {
+			result.value = "0";
+		} else if (key === "=") {
+			solve();
+			return;
+		} else {
+			const isNumber = /[0-9.]/.test(key);
+			if (result.value === "Error" || (justSolved && isNumber)) result.value = "0";
+			if (result.value === "0" && /[0-9]/.test(key)) result.value = key;
+			else result.value += key;
+		}
+		justSolved = false;
+		result.scrollLeft = result.scrollWidth;
+	}
+
+	function solve() {
+		try {
+			const answer = math.evaluate(result.value);
+			result.value = Number.isFinite(answer) ? math.format(answer, { precision: 12 }) : "Error";
+		} catch (err) {
+			result.value = "Error";
+		}
+		justSolved = true;
+		result.scrollLeft = 0;
+	}
+
+	calculator.querySelector(".keys").addEventListener("click", e => {
+		const button = e.target.closest("button");
+		if (button) press(button.dataset.key);
+	});
+
+	calculator.addEventListener("keydown", e => {
+		if (e.ctrlKey || e.metaKey || e.altKey) return;
+		if (/^[0-9.+*\/-]$/.test(e.key)) press(e.key);
+		else if (e.key === "Enter" || e.key === "=") press("=");
+		else if (e.key === "Delete") press("C");
+		else if (e.key === "Backspace") {
+			result.value = (justSolved || result.value.length < 2) ? "0" : result.value.slice(0, -1);
+			justSolved = false;
+		} else return;
+		e.preventDefault();
+	});
+
+
 </script>
 </html>
