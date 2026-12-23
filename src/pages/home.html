@@ -75,6 +75,7 @@
 						Icons from <strong><a href="https://windowsicons.alexmeub.com/#95" target="_blank" rel="noopener noreferrer">windowsicons.alexmeub.com</a></strong><br> 
 						MS Paint clone from <strong><a href="https://github.com/1j01/jspaint" target="_blank" rel="noopener noreferrer">jspaint</a></strong><br>
 						Minesweeper clone from <strong><a href="https://github.com/sergiss/minesweeper?tab=MIT-1-ov-file" target="_blank" rel="noopener noreferrer">sergiss/minesweeper</a></strong>
+						Status icons from <strong><a href="https://www.irasutoya.com/">いらすとや</a></strong>
 					</p>
 					<br> 
 					<p style="padding-bottom: 20px;">This website is a personal side-project I'm doing alongside my studies as a 3rd Year Computer Science major. I take a lot of inspiration from other sites, tutorials (w3schools.com, my savior since 1st Year), and things I like.</p>
@@ -109,6 +110,19 @@
 				<div class="window-body journal-body">
 					<p>12/22/26 <br> Finished the main body of the website. Will add the more fun stuff later on.<br>
 					Huss Huss Huss
+					</p>
+					<br> 
+					<p>12/23/26 <br> Worked on the start menu today. Here's a short list of what I'm planning to
+					work on in the future:</p>
+					<p>---</p>
+					<p><strong>TO-DO</strong><br>
+						<ul style="padding-bottom:20px;">
+							<li>Add a menu in the Song of the Month window to view previous songs of the month.</li>
+							<li>Add more games (candidates: freecell, oregon trail, asteroids, ping pong)</li>
+							<li>Add a guestbook</li>
+							<li>Add a favorite media app</li>
+							<li>Add stamps</li>
+						</ul>
 					</p>
 				</div>
 			</div>
@@ -221,10 +235,26 @@
 				</div>
 			</div>
 		</div>
+
+		<!-- Status Window -->
+		<div class="window-overlay show" id="statusModal">
+			<div class="window status" style="width: 300px; height: 150px">
+				<div class="title-bar">
+					<div class="title-bar-text">valos' status - movie marathon </div>
+					<div class="title-bar-controls">
+						<button class="close-btn" id="closeBtn" aria-label="Close"></button>
+					</div>
+				</div>
+				<div class="window-body">
+					<img src="../assets/status/movie_man_laugh.png">
+					<p>Binging the Hunger Games franchise (Mockingjay pt.1) and Ace of the Diamond (S1Ep43)</p>
+				</div>
+			</div>
+		</div>
 	</div>
 	<!-- Taskbar -->
 	<div class="taskbar">
-		<button class="start-button">
+		<button class="start-button" onclick="openStart()">
 			<img src="../assets/windows/windows_button-0.png" alt=""> 
 			<span>Start</span>
 		</button>
@@ -235,8 +265,34 @@
 			<span id="clock"></span>
 		</div>
 	</div>
+	<div class="start-box" id="startBox">
+		<div class="start-menu" id="startMenu">
+			<div class="side-panel">
+				<p>The Abyss OS</p>
+			</div>
+			<div class="menu-tabs">
+				<div class="start-tab" id="startTab">
+					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
+				</div>
+				<div class="start-tab" id="startTab">
+					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
+				</div>
+				<div class="start-tab" id="startTab">
+					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
+				</div>
+				<div class="start-tab" id="startTab">
+					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
+				</div>
+				<div class="start-tab" id="startTab">
+					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
+				</div>
+				<div class="start-tab" id="startTab">
+					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
+				</div>
+			</div>
+		</div>
+	</div>
 </body>
-<!-- loaded after the page so the game can find #grid -->
 <script src="../minesweeper/minesweeper-master/resources/js/minefield.js"></script>
 <script src="../minesweeper/minesweeper-master/resources/js/script.js"></script>
 <script>
@@ -364,6 +420,13 @@
 		e.preventDefault();
 	});
 
-
+	function openStart(){
+		var x = document.getElementById("startBox");
+		if(x.style.display === "none"){
+			x.style.display = "block";
+		} else{
+			x.style.display = "none"; 
+		}
+	}
 </script>
 </html>
