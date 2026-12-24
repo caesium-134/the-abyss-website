@@ -265,30 +265,32 @@
 			<span id="clock"></span>
 		</div>
 	</div>
+
+	<!-- Start Menu-->
 	<div class="start-box" id="startBox">
 		<div class="start-menu" id="startMenu">
 			<div class="side-panel">
 				<p>The Abyss OS</p>
 			</div>
 			<div class="menu-tabs">
-				<div class="start-tab" id="startTab">
+				<button type="button" class="start-tab" data-modal="infoModal">
 					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
-				</div>
-				<div class="start-tab" id="startTab">
+				</button>
+				<button type="button" class="start-tab" data-modal="infoModal">
 					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
-				</div>
-				<div class="start-tab" id="startTab">
+				</button>
+				<button type="button" class="start-tab" data-modal="infoModal">
 					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
-				</div>
-				<div class="start-tab" id="startTab">
+				</button>
+				<button type="button" class="start-tab" data-modal="infoModal">
 					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
-				</div>
-				<div class="start-tab" id="startTab">
+				</button>
+				<button type="button" class="start-tab" data-modal="infoModal">
 					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
-				</div>
-				<div class="start-tab" id="startTab">
+				</button>
+				<button type="button" class="start-tab" data-modal="infoModal">
 					<img src="../assets/windows/mailnews_12-0.png"><span style="padding-right: 25px;">Incoming!</span><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"  width="20px" height="20px" viewBox="0 0 24 24"><path d="M9 17h2v-2h2v-2h2v-2h-2V9h-2V7H9v10Z"/></svg>
-				</div>
+				</button>
 			</div>
 		</div>
 	</div>
@@ -301,12 +303,13 @@
 	function bringToFront(modal) { modal.style.zIndex = ++topZ; }
 	function closeModal(modal) { modal.classList.remove("show"); }
 
-	document.querySelectorAll("[data-modal]").forEach(function (icon) {
-		icon.addEventListener("click", function () {
-			const modal = document.getElementById(icon.dataset.modal);
-			modal.classList.add("show");
-			bringToFront(modal);
-		});
+	document.querySelectorAll("[data-modal]").forEach(el => {
+	el.addEventListener("click", () => {
+		const modal = document.getElementById(el.dataset.modal);
+		modal.classList.add("show");
+		bringToFront(modal);
+		if (el.classList.contains("start-tab")) closeStart();
+	});
 	});
 
 	document.querySelectorAll(".window-overlay").forEach(function (modal) {
@@ -324,7 +327,7 @@
 		open.sort((a, b) => b.style.zIndex - a.style.zIndex);
 		if (open[0]) closeModal(open[0]);
 	});
-
+ 
 	const starStyles = [
 		"radial-gradient(circle, white, rgba(255,255,255,.2) 2px, transparent 10px)",
 		"radial-gradient(circle, white, rgba(255,255,255,.15) 1px, transparent 15px)",
@@ -420,13 +423,24 @@
 		e.preventDefault();
 	});
 
-	function openStart(){
-		var x = document.getElementById("startBox");
-		if(x.style.display === "none"){
-			x.style.display = "block";
-		} else{
-			x.style.display = "none"; 
-		}
+	const startBox = document.getElementById("startBox");
+	const startMenu = document.getElementById("startMenu");
+	const startButton = document.querySelector(".start-button");
+
+	function openStart() {
+		const hidden = getComputedStyle(startBox).display === "none";
+		startBox.style.display = hidden ? "block" : "none";
 	}
+
+	function closeStart() {
+		startBox.style.display = "none";
+	}
+ 
+	document.addEventListener("pointerdown", e => {
+		if (startMenu.contains(e.target) || startButton.contains(e.target)) return;
+		closeStart();
+	});
+ 
+	window.addEventListener("blur", closeStart);
 </script>
 </html>
