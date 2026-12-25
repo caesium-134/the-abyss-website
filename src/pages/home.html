@@ -124,6 +124,9 @@
 							<li>Add stamps</li>
 						</ul>
 					</p>
+					<br> 
+					<p>12/24/26 <br> Made start menu close when clicking away, but that's about it. So much to do before
+					Christmas Eve! I'm sore all over.</p>
 				</div>
 			</div>
 		</div>
@@ -246,8 +249,8 @@
 					</div>
 				</div>
 				<div class="window-body">
-					<img src="../assets/status/movie_man_laugh.png">
-					<p>Binging the Hunger Games franchise (Mockingjay pt.1) and Ace of the Diamond (S1Ep43)</p>
+					<img src="../assets/status/merry_christmas_boy.png">
+					<p>Merry Christmas!</p>
 				</div>
 			</div>
 		</div>
@@ -298,6 +301,7 @@
 <script src="../minesweeper/minesweeper-master/resources/js/minefield.js"></script>
 <script src="../minesweeper/minesweeper-master/resources/js/script.js"></script>
 <script>
+	// Modal functions 
 	let topZ = 10;
 
 	function bringToFront(modal) { modal.style.zIndex = ++topZ; }
@@ -328,6 +332,7 @@
 		if (open[0]) closeModal(open[0]);
 	});
  
+	// Background
 	const starStyles = [
 		"radial-gradient(circle, white, rgba(255,255,255,.2) 2px, transparent 10px)",
 		"radial-gradient(circle, white, rgba(255,255,255,.15) 1px, transparent 15px)",
@@ -349,6 +354,7 @@
 		document.body.appendChild(star);
 	}
 
+	// Drag title bars 
 	document.querySelectorAll(".window-overlay .window").forEach(dragElement);
 
 	function dragElement(win) {
@@ -423,6 +429,7 @@
 		e.preventDefault();
 	});
 
+	// Start menu 
 	const startBox = document.getElementById("startBox");
 	const startMenu = document.getElementById("startMenu");
 	const startButton = document.querySelector(".start-button");
