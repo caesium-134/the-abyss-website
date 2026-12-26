@@ -117,24 +117,7 @@ html, body {
 .window-overlay.show{
 	display: block; 
 }
-.music{
-	transform: translate(1100px, 30px);
-}
-#musicModal .window{
-	resize: none; 
-	
-}
-#musicModal .window-body{
-	overflow: hidden;
-}
-.info{
-	transform: translate(300px, 70px);
-	
-}
-.info h1{
-	font-size: 16px;
-	padding-bottom: 10px; 	
-}
+
 .window-overlay {
 	background: transparent;
 	pointer-events: none;   
@@ -163,9 +146,46 @@ body, button, input, textarea, select, .icons p, #clock {
 	-webkit-font-smoothing: none;
 	letter-spacing: 0.05em; 
 }
-.window-body a{
-	color: black; 
+.window-body a{ color: black; }
+#title-bar{
+	position: absolute; 
 }
+.title-bar:hover{ cursor: grab; }
+.title-bar:active{ cursor: grabbing; }
+
+/* Music Window*/
+.music{
+	transform: translate(1100px, 30px);
+}
+#musicModal .window{
+	resize: none; 
+}
+#musicModal .window-body{
+	overflow: hidden;
+}
+ 
+/* Info Window */
+.info{
+	transform: translate(300px, 70px);
+	
+}
+.info h1{
+	font-size: 16px;
+	padding-bottom: 10px; 	
+}
+.info-body{
+	background-color: white;
+	width: 275px; 
+	height: 130px; 
+	border-top: 1px solid black;
+	border-left: 1px solid black;
+	padding-left: 5px; 
+	padding-top: 10px;
+	padding-right: 5px;
+	overflow-y: auto;
+}
+
+/* Journal Window */
 .journal{
 	transform: translate(250px, 350px);
 }
@@ -180,33 +200,7 @@ body, button, input, textarea, select, .icons p, #clock {
 	padding-right: 5px; 
 	overflow-y: auto;
 }
-
-.info-body{
-	background-color: white;
-	width: 275px; 
-	height: 130px; 
-	border-top: 1px solid black;
-	border-left: 1px solid black;
-	padding-left: 5px; 
-	padding-top: 10px;
-	padding-right: 5px;
-	overflow-y: auto;
-}
-.wip{
-	transform: translate(750px, 350px);
-}
-#wipModal .window{
-	resize: none; 
-	
-}
-#wipModal .window-body{
-	overflow: hidden;
-}
-#title-bar{
-	position: absolute; 
-}
-.title-bar:hover{ cursor: grab; }
-.title-bar:active{ cursor: grabbing; }
+ 
 .void{
 	transform: translate(1150px, 300px); 
 }
@@ -216,6 +210,7 @@ body, button, input, textarea, select, .icons p, #clock {
 #voidModal .window-body{
 	overflow: hidden; 
 }
+
 .calculator {
 	width: 205px;
 	transform: translate(750px, 60px);
@@ -288,7 +283,7 @@ body, button, input, textarea, select, .icons p, #clock {
 	padding-top: 5px; 
 }
 #statusModal p{
-	padding-top: 35px;
+	padding-top: 30px;
 	padding-right: 10px; 
 	text-align: center; 	
 }
@@ -340,6 +335,7 @@ body, button, input, textarea, select, .icons p, #clock {
 	padding-left: 10px;
 	font-size: 11px;
 	font-weight: bold;
+	color: black; 
 }
 .start-tab img {
 	width: 25px;
@@ -356,6 +352,23 @@ body, button, input, textarea, select, .icons p, #clock {
 	display: flex; 
 	flex-direction: column; 
 	width: 100%;
- 
+}
+.menu-bar{
+	height: 28.5px;
+	flex-shrink: 0;
+	background: #c0c0c0;
+	font-size: 12px; 
+	border: 1px solid grey; 
+	box-shadow: inset 0 1px #fff, inset -95px -99px 0px -98px  white;
+	padding: 2px;
+	display: flex; 
+	flex-direction: row;
+}
+.menu-bar-tab{
+	letter-spacing: 0.05em; 
+	padding-right: 2px; 
+}
+.menu-bar .button{
+
 }
  

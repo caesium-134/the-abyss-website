@@ -54,7 +54,7 @@
 				<p>Paint</p>
 			</div>
 			<div class="icon6">
-				<img src="../assets/windows/game_mine_1-0.png" alt="Minesweeper" data-modal="wipModal" class="sfx">
+				<img src="../assets/windows/game_mine_1-0.png" alt="Minesweeper" data-modal="minesweeperModal">
 				<p>Minesweeper</p>
 			</div>
 		</div>
@@ -85,11 +85,23 @@
 
 		<!-- Song of the Month Window -->
 		<div class="window-overlay show" id="musicModal">
-			<div class="window music" style="width: 400px; height: 195px;">
+			<div class="window music" style="width: 400px; height: 220px;">
 				<div class="title-bar">
 					<div class="title-bar-text">Song of the Month - December 2026</div>
 					<div class="title-bar-controls">
 						<button class="close-btn" id="closeBtn" aria-label="Close"></button>
+					</div>
+				</div>
+				<div class="menu-bar">
+					<div class="menu-bar-tab">
+						<button disabled>Previous Month</button>
+						<div class="menu-bar-divider"></div>
+					</div>
+					<div class="menu-bar-tab">
+						<button disabled>Next Month</button>
+					</div>
+					<div class="menu-bar-tab">
+						<button disabled>All Months</button>
 					</div>
 				</div>
 				<div class="window-body">
@@ -124,7 +136,6 @@
 							<li>Add stamps</li>
 						</ul>
 					</p>
-					<br> 
 					<p>12/24/26 <br> Made start menu close when clicking away, but that's about it. So much to do before
 					Christmas Eve! I'm sore all over.</p>
 				</div>
@@ -181,8 +192,8 @@
 		</div>
 
 		<!-- Minesweeper Window -->
-		<div class="window-overlay" id="wipModal">
-			<div class="window wip">
+		<div class="window-overlay" id="minesweeperModal">
+			<div class="window mine-window">
 				<div class="title-bar">
 					<div class="title-bar-text">Minesweeper</div>
 					<div class="title-bar-controls">
@@ -241,16 +252,18 @@
 
 		<!-- Status Window -->
 		<div class="window-overlay show" id="statusModal">
-			<div class="window status" style="width: 300px; height: 150px">
+			<div class="window status" style="width: 335px; height: 150px">
 				<div class="title-bar">
-					<div class="title-bar-text">valos' status - movie marathon </div>
+					<div class="title-bar-text">valos' status - Ace of the Diamond marathon </div>
 					<div class="title-bar-controls">
 						<button class="close-btn" id="closeBtn" aria-label="Close"></button>
 					</div>
 				</div>
-				<div class="window-body">
-					<img src="../assets/status/merry_christmas_boy.png">
-					<p>Merry Christmas!</p>
+				<div class="window-body" style="width: 310px;">
+					<img src="../assets/status/movie_man_laugh.png">
+					<p>Finished Ace of the Diamond Season 1 (all 75 episodes!). Starting Season 2 now. I'm planning on finishing
+						AotD before catching up on Ao Ashi. 
+					</p>
 				</div>
 			</div>
 		</div>
@@ -301,7 +314,7 @@
 <script src="../minesweeper/minesweeper-master/resources/js/minefield.js"></script>
 <script src="../minesweeper/minesweeper-master/resources/js/script.js"></script>
 <script>
-	// Modal functions 
+	// Window functions 
 	let topZ = 10;
 
 	function bringToFront(modal) { modal.style.zIndex = ++topZ; }
